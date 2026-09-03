@@ -1,0 +1,518 @@
+<title>Ronit Khanna</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #f5f3ee;
+    --paper-raised: #ece8de;
+    --ink: #17140f;
+    --ink-soft: #4a463d;
+    --grey: #6e6a5f;
+    --line: #d7d2c3;
+    --red: #d43f1f;
+    --red-ink: #ffffff;
+    --focus: #1c5fd6;
+    --max: 1180px;
+    --gutter: clamp(20px, 4vw, 56px);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #141210;
+      --paper-raised: #1d1a15;
+      --ink: #f1ede2;
+      --ink-soft: #b9b3a2;
+      --grey: #948d7c;
+      --line: #35312A;
+      --red: #ff5c34;
+      --red-ink: #141210;
+      --focus: #6ea1ff;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #141210;
+    --paper-raised: #1d1a15;
+    --ink: #f1ede2;
+    --ink-soft: #b9b3a2;
+    --grey: #948d7c;
+    --line: #35312A;
+    --red: #ff5c34;
+    --red-ink: #141210;
+    --focus: #6ea1ff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--red); color: var(--red-ink); }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Archivo', ui-sans-serif, sans-serif;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .mono {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  /* registration mark motif — corner ticks on major section boundaries,
+     echoing print-proof crop marks; sized off the grid unit, not decorative filler */
+  .tick {
+    position: relative;
+  }
+  .tick::before, .tick::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--grey);
+    opacity: 0.55;
+  }
+  .tick::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .tick::after { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding: clamp(48px, 9vw, 108px) 0 clamp(40px, 7vw, 72px);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .hero-name {
+    font-weight: 900;
+    font-size: clamp(3rem, 10vw, 7.2rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 34px;
+  }
+  @media (min-width: 760px) {
+    .hero-grid { grid-template-columns: 7fr 5fr; align-items: start; }
+  }
+  .hero-statement {
+    font-size: clamp(1.15rem, 2.1vw, 1.5rem);
+    line-height: 1.45;
+    max-width: 34ch;
+    color: var(--ink);
+  }
+  .hero-statement em {
+    font-style: normal;
+    color: var(--red);
+  }
+  .coord {
+    font-size: 0.72rem;
+    color: var(--grey);
+    display: flex;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+
+  .track-index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .track-index li {
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+    display: grid;
+    grid-template-columns: 2.4em 1fr;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .track-index .num { color: var(--red); font-weight: 500; }
+  .track-index .name { font-weight: 600; }
+
+  /* ---------- section shell ---------- */
+  section { border-bottom: 1px solid var(--line); }
+  .section-inner { padding: clamp(48px, 8vw, 84px) 0; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: clamp(28px, 5vw, 48px);
+    flex-wrap: wrap;
+  }
+  .section-title {
+    font-weight: 800;
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  }
+
+  /* ---------- focus: 3 track cards ---------- */
+  .focus-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (min-width: 760px) {
+    .focus-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .focus-card {
+    background: var(--paper);
+    padding: 28px 26px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .focus-card .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--red);
+  }
+  .focus-card h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .focus-card p {
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    margin: 0;
+    max-width: 32ch;
+  }
+
+  /* ---------- currently: spec rows ---------- */
+  .spec-list {
+    border-top: 1px solid var(--line);
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 640px) {
+    .spec-row { grid-template-columns: minmax(140px, 220px) 1fr; gap: 24px; align-items: baseline; }
+  }
+  .spec-row .k {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+  .spec-row .v { font-size: 1rem; }
+  .spec-row .v strong { font-weight: 600; }
+
+  /* ---------- off the clock: index list ---------- */
+  .interest-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 640px) {
+    .interest-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .interest-item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 16px;
+  }
+  @media (min-width: 640px) {
+    .interest-item:nth-child(odd) { padding-right: 28px; border-right: 1px solid var(--line); }
+    .interest-item:nth-child(even) { padding-left: 28px; }
+  }
+  .interest-item .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--red);
+    flex: none;
+    width: 1.6em;
+    padding-top: 3px;
+  }
+  .interest-item h4 {
+    margin: 0 0 4px;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 1.02rem;
+  }
+  .interest-item p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  /* ---------- contact ---------- */
+  .contact { border-bottom: none; }
+  .contact-inner {
+    padding: clamp(56px, 10vw, 108px) 0 clamp(48px, 8vw, 84px);
+  }
+  .contact-statement {
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4.4vw, 3.1rem);
+    line-height: 1.08;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  .contact-row {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .btn-mail {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.95rem;
+    text-decoration: none;
+    background: var(--red);
+    color: var(--red-ink);
+    padding: 14px 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+  .btn-mail:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+  .placeholder-links {
+    display: flex;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: var(--grey);
+  }
+  .placeholder-links span {
+    border: 1px dashed var(--line);
+    padding: 8px 12px;
+  }
+
+  footer {
+    padding: 20px 0 40px;
+  }
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    color: var(--grey);
+    font-size: 0.78rem;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 420ms ease, transform 420ms ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+    .btn-mail { transition: none; }
+  }
+</style>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="label">Seattle, WA — UW Informatics</span>
+    <span class="label">Internship cycle — Summer 2027</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 class="hero-name">RONIT<br>KHANNA</h1>
+    <div class="hero-grid">
+      <p class="hero-statement">
+        Studying data science and business at the University of Washington.
+        Building toward <em>AI engineering</em>, product, and strategy —
+        wherever the problems are sharpest.
+      </p>
+      <ul class="track-index mono">
+        <li><span class="num">01</span><span class="name">AI Engineering</span></li>
+        <li><span class="num">02</span><span class="name">Product Management</span></li>
+        <li><span class="num">03</span><span class="name">Strategy Consulting</span></li>
+      </ul>
+    </div>
+    <div class="coord mono" id="coordRow">
+      <span>X 000 · Y 000</span>
+      <span>UW SEATTLE / INFORMATICS — DATA SCIENCE / BUS. ADMIN MINOR</span>
+    </div>
+  </div>
+</header>
+
+<section id="focus">
+  <div class="wrap section-inner reveal">
+    <div class="section-head tick">
+      <h2 class="section-title">Focus</h2>
+      <span class="label">Three tracks, one direction</span>
+    </div>
+    <div class="focus-grid">
+      <div class="focus-card">
+        <span class="num mono">01 — AI ENGINEERING</span>
+        <h3>Building the systems, not just prompting them</h3>
+        <p>Designing and shipping AI agents — from prompting and evaluation to the infrastructure that holds them together.</p>
+      </div>
+      <div class="focus-card">
+        <span class="num mono">02 — PRODUCT</span>
+        <h3>Turning ambiguity into shipped decisions</h3>
+        <p>Translating messy, half-formed problems into product calls grounded in data, not guesses.</p>
+      </div>
+      <div class="focus-card">
+        <span class="num mono">03 — STRATEGY</span>
+        <h3>Structure first, recommendation second</h3>
+        <p>Breaking down business problems into a clear frame before arguing for an answer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="currently">
+  <div class="wrap section-inner reveal">
+    <div class="section-head tick">
+      <h2 class="section-title">Currently</h2>
+      <span class="label">Status — Fall 2026</span>
+    </div>
+    <div class="spec-list">
+      <div class="spec-row">
+        <span class="k">Coursework</span>
+        <span class="v">Data structures &amp; algorithms, databases, and applied information systems.</span>
+      </div>
+      <div class="spec-row">
+        <span class="k">Building</span>
+        <span class="v">Hands-on AI agent projects — learning agent architecture by shipping, not just reading about it.</span>
+      </div>
+      <div class="spec-row">
+        <span class="k">Applying</span>
+        <span class="v">Summer 2027 internships across <strong>AI engineering</strong>, <strong>product</strong>, and <strong>strategy</strong>.</span>
+      </div>
+      <div class="spec-row">
+        <span class="k">Stack</span>
+        <span class="v">Claude Code, Cursor, Obsidian, Higgsfield, Gemini.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="off-the-clock">
+  <div class="wrap section-inner reveal">
+    <div class="section-head tick">
+      <h2 class="section-title">Off the clock</h2>
+      <span class="label">What else is true</span>
+    </div>
+    <div class="interest-grid">
+      <div class="interest-item">
+        <span class="tag mono">FB</span>
+        <div><h4>Football</h4><p>Real Madrid and Manchester United, nearly every match watched.</p></div>
+      </div>
+      <div class="interest-item">
+        <span class="tag mono">FT</span>
+        <div><h4>Training</h4><p>In the gym ~5x a week — deficit, whole foods, no shortcuts.</p></div>
+      </div>
+      <div class="interest-item">
+        <span class="tag mono">CC</span>
+        <div><h4>Rewards optimization</h4><p>Credit card points as a genuine hobby, not just a hack.</p></div>
+      </div>
+      <div class="interest-item">
+        <span class="tag mono">CR</span>
+        <div><h4>Clash Royale</h4><p>Competitive, deck-tuning, and generally hard to beat.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap contact-inner reveal">
+    <p class="contact-statement">Building something interesting, or hiring for Summer 2027?</p>
+    <div class="contact-row">
+      <a class="btn-mail" href="mailto:ronitkhanna0208@gmail.com">ronitkhanna0208@gmail.com →</a>
+      <div class="placeholder-links">
+        <span>LinkedIn — add link</span>
+        <span>GitHub — add link</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row mono">
+    <span>RONIT KHANNA / SEATTLE, WA</span>
+    <span>UPDATED 2026</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    }
+
+    var hero = document.querySelector('.hero');
+    var coordRow = document.getElementById('coordRow');
+    var coordText = coordRow.querySelector('span');
+    if (hero && coordText && !reduce) {
+      hero.addEventListener('mousemove', function (ev) {
+        var r = hero.getBoundingClientRect();
+        var x = Math.round(((ev.clientX - r.left) / r.width) * 999);
+        var y = Math.round(((ev.clientY - r.top) / r.height) * 999);
+        coordText.textContent = 'X ' + String(x).padStart(3, '0') + ' · Y ' + String(y).padStart(3, '0');
+      });
+    }
+  })();
+</script>
