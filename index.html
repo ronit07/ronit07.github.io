@@ -329,6 +329,14 @@
     border: 1px dashed var(--line);
     padding: 8px 12px;
   }
+  .placeholder-links a {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-decoration: none;
+  }
+  .placeholder-links a:hover { background: var(--ink); color: var(--paper); }
+  .wrap.section-inner, .wrap.contact-inner { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .spec-row .v a { text-underline-offset: 3px; }
 
   footer {
     padding: 20px 0 40px;
@@ -439,6 +447,29 @@
   </div>
 </section>
 
+<section id="work">
+  <div class="wrap section-inner reveal">
+    <div class="section-head tick">
+      <h2 class="section-title">Selected work</h2>
+      <span class="label">Analysis, research, building</span>
+    </div>
+    <div class="spec-list">
+      <div class="spec-row">
+        <span class="k">Data analytics</span>
+        <span class="v"><a href="portfolio/">Global Career Accelerator case studies</a>: Recording Academy web traffic, H&amp;M and Warby Parker A/B tests, Terracotta, DoorDash.</span>
+      </div>
+      <div class="spec-row">
+        <span class="k">Research</span>
+        <span class="v"><a href="portfolio/ipq/VAR-in-Football-IPQ-Report.pdf">Cambridge IPQ report</a>: how VAR changed the accuracy and fairness of decisions in football (PDF).</span>
+      </div>
+      <div class="spec-row">
+        <span class="k">Forecasting</span>
+        <span class="v"><a href="https://github.com/ronit07/world-cup-predictor">World Cup forecasting model</a>: Elo ratings, Dixon&ndash;Coles and Monte Carlo simulation in Python.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="off-the-clock">
   <div class="wrap section-inner reveal">
     <div class="section-head tick">
@@ -472,8 +503,8 @@
     <div class="contact-row">
       <a class="btn-mail" href="mailto:ronitkhanna0208@gmail.com">ronitkhanna0208@gmail.com →</a>
       <div class="placeholder-links">
-        <span>LinkedIn — add link</span>
-        <span>GitHub — add link</span>
+        <a href="https://linkedin.com/in/ronitkhanna07">LinkedIn</a>
+        <a href="https://github.com/ronit07">GitHub</a>
       </div>
     </div>
   </div>
