@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Studies | Ronit Khanna</title>
+<meta name="description" content="Data analytics case studies and research by Ronit Khanna.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #f5f3ee;
+    --paper-raised: #ece8de;
+    --ink: #17140f;
+    --ink-soft: #4a463d;
+    --grey: #6e6a5f;
+    --line: #d7d2c3;
+    --red: #d43f1f;
+    --red-ink: #ffffff;
+    --focus: #1c5fd6;
+    --max: 1180px;
+    --gutter: clamp(20px, 4vw, 56px);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #141210;
+      --paper-raised: #1d1a15;
+      --ink: #f1ede2;
+      --ink-soft: #b9b3a2;
+      --grey: #948d7c;
+      --line: #35312A;
+      --red: #ff5c34;
+      --red-ink: #141210;
+      --focus: #6ea1ff;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #141210;
+    --paper-raised: #1d1a15;
+    --ink: #f1ede2;
+    --ink-soft: #b9b3a2;
+    --grey: #948d7c;
+    --line: #35312A;
+    --red: #ff5c34;
+    --red-ink: #141210;
+    --focus: #6ea1ff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--red); color: var(--red-ink); }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Archivo', ui-sans-serif, sans-serif;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .mono {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  /* registration mark motif — corner ticks on major section boundaries,
+     echoing print-proof crop marks; sized off the grid unit, not decorative filler */
+  .tick {
+    position: relative;
+  }
+  .tick::before, .tick::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--grey);
+    opacity: 0.55;
+  }
+  .tick::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .tick::after { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding: clamp(48px, 9vw, 108px) 0 clamp(40px, 7vw, 72px);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .hero-name {
+    font-weight: 900;
+    font-size: clamp(3rem, 10vw, 7.2rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 34px;
+  }
+  @media (min-width: 760px) {
+    .hero-grid { grid-template-columns: 7fr 5fr; align-items: start; }
+  }
+  .hero-statement {
+    font-size: clamp(1.15rem, 2.1vw, 1.5rem);
+    line-height: 1.45;
+    max-width: 34ch;
+    color: var(--ink);
+  }
+  .hero-statement em {
+    font-style: normal;
+    color: var(--red);
+  }
+  .coord {
+    font-size: 0.72rem;
+    color: var(--grey);
+    display: flex;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+
+  .track-index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .track-index li {
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+    display: grid;
+    grid-template-columns: 2.4em 1fr;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .track-index .num { color: var(--red); font-weight: 500; }
+  .track-index .name { font-weight: 600; }
+
+  /* ---------- section shell ---------- */
+  section { border-bottom: 1px solid var(--line); }
+  .section-inner { padding: clamp(48px, 8vw, 84px) 0; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: clamp(28px, 5vw, 48px);
+    flex-wrap: wrap;
+  }
+  .section-title {
+    font-weight: 800;
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  }
+
+  /* ---------- focus: 3 track cards ---------- */
+  .focus-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (min-width: 760px) {
+    .focus-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .focus-card {
+    background: var(--paper);
+    padding: 28px 26px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .focus-card .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--red);
+  }
+  .focus-card h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .focus-card p {
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    margin: 0;
+    max-width: 32ch;
+  }
+
+  /* ---------- currently: spec rows ---------- */
+  .spec-list {
+    border-top: 1px solid var(--line);
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 640px) {
+    .spec-row { grid-template-columns: minmax(140px, 220px) 1fr; gap: 24px; align-items: baseline; }
+  }
+  .spec-row .k {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+  .spec-row .v { font-size: 1rem; }
+  .spec-row .v strong { font-weight: 600; }
+
+  /* ---------- off the clock: index list ---------- */
+  .interest-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 640px) {
+    .interest-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .interest-item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 16px;
+  }
+  @media (min-width: 640px) {
+    .interest-item:nth-child(odd) { padding-right: 28px; border-right: 1px solid var(--line); }
+    .interest-item:nth-child(even) { padding-left: 28px; }
+  }
+  .interest-item .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--red);
+    flex: none;
+    width: 1.6em;
+    padding-top: 3px;
+  }
+  .interest-item h4 {
+    margin: 0 0 4px;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 1.02rem;
+  }
+  .interest-item p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  /* ---------- contact ---------- */
+  .contact { border-bottom: none; }
+  .contact-inner {
+    padding: clamp(56px, 10vw, 108px) 0 clamp(48px, 8vw, 84px);
+  }
+  .contact-statement {
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4.4vw, 3.1rem);
+    line-height: 1.08;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  .contact-row {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .btn-mail {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.95rem;
+    text-decoration: none;
+    background: var(--red);
+    color: var(--red-ink);
+    padding: 14px 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+  .btn-mail:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+  .placeholder-links {
+    display: flex;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: var(--grey);
+  }
+  .placeholder-links span {
+    border: 1px dashed var(--line);
+    padding: 8px 12px;
+  }
+
+  footer {
+    padding: 20px 0 40px;
+  }
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    color: var(--grey);
+    font-size: 0.78rem;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 420ms ease, transform 420ms ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+    .btn-mail { transition: none; }
+  }
+</style>
+<style>
+  .cs-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 0}
+  .cs-stat{background:var(--paper);padding:16px 18px}
+  .cs-stat b{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-size:1.7rem;line-height:1.1}
+  .cs-stat span{font-size:.82rem;color:var(--ink-soft)}
+  .case{border-top:1px solid var(--line);padding:34px 0}
+  .case:first-of-type{border-top:none}
+  .case h3{font-weight:800;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.15;margin:6px 0 10px}
+  .case .ctx{max-width:70ch;color:var(--ink-soft)}
+  .cs-grid{display:grid;gap:22px;margin-top:20px}
+  @media(min-width:860px){.cs-grid{grid-template-columns:1fr 1fr}}
+  .cs-box h4{margin:0 0 8px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:500}
+  .cs-box ul{margin:0;padding-left:1.1em}
+  .cs-box li{margin:0 0 6px}
+  .cs-box p{margin:0 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-family:'IBM Plex Mono',monospace;font-size:.74rem;border:1px solid var(--line);padding:3px 9px;color:var(--ink-soft)}
+  .ai{border-left:3px solid var(--red);padding:8px 0 8px 16px;margin-top:20px;max-width:75ch;background:var(--paper-raised)}
+  .ai b{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+  .also li{margin:0 0 10px}
+  .btn-link{display:inline-block;margin-top:14px;padding:10px 16px;border:1px solid var(--ink);text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:.82rem}
+  .btn-link:hover{background:var(--ink);color:var(--paper)}
+  .note{font-size:.85rem;color:var(--grey);max-width:75ch;margin-top:28px}
+  .topbar a{text-decoration:none}
+  .topbar a:hover{text-decoration:underline}
+  .wrap.section-inner,.wrap.contact-inner{padding-left:var(--gutter);padding-right:var(--gutter)}
+  html,body{overflow-x:hidden}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="label" href="../">&larr; ronit07.github.io</a>
+    <span class="label">Portfolio &mdash; Data Analytics &amp; Research</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 class="hero-name" style="font-size:clamp(2.6rem,8vw,5.6rem)">CASE STUDIES</h1>
+    <div class="hero-grid">
+      <p class="hero-statement">
+        Analysis work from the Global Career Accelerator (Data Analytics, Oct&ndash;Nov 2026) and my Cambridge research project.
+        Each one covers the question, what I did, what I found, what I would recommend, and where I used AI and how I checked it.
+      </p>
+      <ul class="track-index mono">
+        <li><span class="num">01</span><span class="name">Recording Academy (Grammys)</span></li>
+        <li><span class="num">02</span><span class="name">A/B Testing: H&amp;M, Warby Parker</span></li>
+        <li><span class="num">03</span><span class="name">Terracotta &amp; DoorDash</span></li>
+        <li><span class="num">04</span><span class="name">IPQ: VAR in Football</span></li>
+      </ul>
+    </div>
+    <div class="cs-stats">
+      <div class="cs-stat"><b>8</b><span>analyses in 4 weeks</span></div>
+      <div class="cs-stat"><b>114%</b><span>on milestones (365/320)</span></div>
+      <div class="cs-stat"><b>50,036</b><span>orders in the largest dataset</span></div>
+      <div class="cs-stat"><b>Excel</b><span>PivotTables, XLOOKUP, SUMIFS, t-tests</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="cases">
+  <div class="wrap section-inner">
+
+    <article class="case" id="recording-academy">
+      <span class="label">Capstone &middot; The Recording Academy (Grammy.com)</span>
+      <h3>Did splitting one website into two improve engagement?</h3>
+      <p class="ctx">In 2022 the Recording Academy split its website into Grammy.com and RecordingAcademy.com. I analysed about six years of daily web traffic (combined site Jan 2017 &ndash; Jan 2022, split sites Feb 2022 &ndash; May 2023) to judge whether the split helped, then wrote a memo to the VP of Digital Strategy.</p>
+      <div class="cs-grid">
+        <div class="cs-box">
+          <h4>What I did</h4>
+          <ul>
+            <li>Charted daily visitors and traced the spikes to Show Night, nominations announcements and the day after.</li>
+            <li>Compared award days with regular days in a PivotTable.</li>
+            <li>Built engagement KPIs with SUMIFS and AVERAGEIFS: pages per session, bounce rate, time on site.</li>
+            <li>Used XLOOKUP to join a separate mobile-visits table, then measured the mobile share.</li>
+            <li>Read a homepage call-to-action A/B test and reported its significance honestly.</li>
+          </ul>
+        </div>
+        <div class="cs-box">
+          <h4>What I found</h4>
+          <ul>
+            <li>Pages per session rose <b>21%</b> (1.86 &rarr; 2.25) on Grammy.com; RecordingAcademy.com reached 2.78.</li>
+            <li>Bounce rate eased from 41.6% to 40.2% (33.7% on RecordingAcademy.com).</li>
+            <li>The trade-off: time on site fell <b>19%</b> (102.9s &rarr; 83.0s).</li>
+            <li><b>73.7%</b> of Grammy.com visitors are on mobile, which likely explains the shorter visits.</li>
+            <li>Award days averaged about 1.39M visitors vs about 32K on regular days (~43x).</li>
+            <li>CTA click rate 3.13% &rarr; 3.85% (+23%): p = 0.04 one-sided, 0.08 two-sided, so promising but borderline.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cs-grid">
+        <div class="cs-box">
+          <h4>Recommendation</h4>
+          <p>Keep the two sites separate and make mobile the next priority: lighter pages, simpler navigation and related-content links. Plan capacity for nominations day, Show Night and the day after, link clearly between the sites, track mobile and desktop separately, and re-run the CTA test with a larger sample.</p>
+          <p>Limitations I flagged: five years of &ldquo;before&rdquo; data vs 16 months of &ldquo;after&rdquo;, mobile data only exists after the split, and some event labels in the data were a day early.</p>
+        </div>
+        <div class="ai">
+          <b>How I used AI</b>
+          <p>I wrote a constrained prompt (word limit, fixed headings, &ldquo;only use these numbers&rdquo;) and had ChatGPT draft the memo. Then I checked every figure against my spreadsheet. It had mixed up a percent with a percentage point, left out the 19% drop in time on site, and called the A/B result &ldquo;significant&rdquo; without saying it only holds one-sided. I fixed those, added limitations and replaced its generic next steps with specific ones.</p>
+        </div>
+      </div>
+      <div class="chips"><span class="chip">Excel</span><span class="chip">PivotTables</span><span class="chip">SUMIFS / AVERAGEIFS</span><span class="chip">XLOOKUP</span><span class="chip">A/B testing</span><span class="chip">Executive memo</span></div>
+    </article>
+
+    <article class="case" id="ab-testing">
+      <span class="label">Experimentation &middot; H&amp;M and Warby Parker</span>
+      <h3>Two A/B tests, two different calls</h3>
+      <p class="ctx">One test I recommended shipping, the other I recommended against. In both I tied the statistics to a business decision and to the cost of being wrong.</p>
+      <div class="cs-grid">
+        <div class="cs-box">
+          <h4>H&amp;M: promotional email subject line</h4>
+          <ul>
+            <li>Set up the test: null and alternative hypotheses, 18% &rarr; 20% target open rate (minimum detectable effect 11.1%), 9,144 emails required.</li>
+            <li>9,437 emails sent. Opens: <b>19.1% vs 17.5%</b>, p &asymp; 0.047, so significant at 95%.</li>
+            <li><b>Recommendation:</b> adopt the new subject line, but open rate is not sales. Track click-through, conversion and revenue before calling it a win.</li>
+            <li>Named send time and group assignment as confounders to control.</li>
+          </ul>
+        </div>
+        <div class="cs-box">
+          <h4>Warby Parker: landing page satisfaction</h4>
+          <ul>
+            <li>Two-sample t-test (unequal variances, Excel Analysis ToolPak) on survey ratings: 3.34 vs 3.28, p = <b>0.149</b>, not significant.</li>
+            <li><b>Recommendation:</b> do not switch pages on this evidence. I also argued that a missed real improvement (a Type II error) is the bigger risk, and that the data team should help set the metric and sample size before the next test.</li>
+            <li>Segmenting the new-page users: West rated lowest (2.26) and oldest (about 41); users under 25 rated it 4.8 vs 3.1 for 25+, which suggests where to retest.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ai"><b>How I used AI</b><p>ChatGPT helped me brainstorm confounding factors and the business consequences of Type I and Type II errors. I kept the ones that applied to each test and wrote the recommendations from the numbers.</p></div>
+      <div class="chips"><span class="chip">Hypothesis testing</span><span class="chip">t-test (ToolPak)</span><span class="chip">Sample size / MDE</span><span class="chip">PivotTables</span></div>
+    </article>
+
+    <article class="case" id="terracotta">
+      <span class="label">Customer research &middot; Terracotta (plant shop and caf&eacute;, Boulder CO)</span>
+      <h3>What should a plant shop sell and say when it moves online?</h3>
+      <p class="ctx">The owner closed the physical shop and needed to know what customers buy and why. I analysed 217 survey responses.</p>
+      <div class="cs-grid">
+        <div class="cs-box">
+          <h4>What I did and found</h4>
+          <ul>
+            <li>Used XLOOKUP to attach maintenance level and pet safety from the shop&rsquo;s plant list, and to attach a purchase-reason category to each free-text answer.</li>
+            <li><b>79%</b> of respondents mainly buy low-maintenance plants.</li>
+            <li>Top purchase drivers: care requirements (<b>26.7%</b>) and pet/child safety (<b>25.8%</b>).</li>
+            <li>Segmented by purchase frequency: care requirements is the #1 reason for weekly buyers (27.3%) and for &ldquo;every few months&rdquo; buyers (31.1%), the biggest group at 90 of 217.</li>
+          </ul>
+        </div>
+        <div class="cs-box">
+          <h4>Recommendation</h4>
+          <p>Build the online store and marketing around &ldquo;easy-care and pet-safe&rdquo; plants: lead product pages with care level and pet-safety, and use easy-care messaging in emails and loyalty offers for repeat buyers.</p>
+        </div>
+      </div>
+      <div class="chips"><span class="chip">XLOOKUP</span><span class="chip">PivotTables</span><span class="chip">Segmentation</span></div>
+    </article>
+
+    <article class="case" id="doordash">
+      <span class="label">Operations &middot; DoorDash</span>
+      <h3>Where are deliveries slow, and what does each city order?</h3>
+      <p class="ctx">I analysed 50,036 orders across six U.S. markets.</p>
+      <div class="cs-grid">
+        <div class="cs-box">
+          <h4>What I found</h4>
+          <ul>
+            <li>Average delivery 49.9 min with a standard deviation of 21.6, so times are not consistent.</li>
+            <li>New York: most orders (14,343) and fastest delivery (47.5 min). San Francisco slowest (55.0 min). Chicago had the highest average order price.</li>
+            <li>American was the most popular cuisine overall. Seattle had the highest sandwich share (7.4% vs 5.0% overall); Boston over-indexed on Chinese (7.3%).</li>
+            <li>In the extension, Spanish cuisine had the longest average delivery time (66.3 min).</li>
+          </ul>
+        </div>
+        <div class="cs-box">
+          <h4>Recommendation</h4>
+          <p>Add driver capacity or incentives in San Francisco and Los Angeles, where deliveries are slowest, and tailor restaurant mix and promotions by city, for example more sandwich and Thai options in Seattle.</p>
+        </div>
+      </div>
+      <div class="chips"><span class="chip">PivotTables</span><span class="chip">Descriptive statistics</span><span class="chip">Structured references</span></div>
+    </article>
+
+  </div>
+</section>
+
+<section id="also">
+  <div class="wrap section-inner">
+    <div class="section-head tick"><h2 class="section-title">Also completed</h2><span class="label">Same program</span></div>
+    <ul class="also">
+      <li><b>BART ridership:</b> 24.6M annual riders; 83% on weekdays, 79% on the Yellow Line, 28.2% at downtown stations. Used MONTH, WEEKDAY, LEFT, IF and SUMIF; recommended more weekday peak service.</li>
+      <li><b>YouTube trending:</b> 6,351 trending videos, average 1.96M views. Music had the highest average views by category (about 6.0M). Argued that &ldquo;exceptional&rdquo; depends on category and the shape of the distribution, not just the average.</li>
+      <li><b>Winter sports interest:</b> Google Trends line, multi-series and stacked bar charts showing Olympic-driven spikes; Bobsleigh had the highest average interest among the five sports compared. Tested ChatGPT&rsquo;s predictions against my own charts.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="ipq">
+  <div class="wrap section-inner">
+    <div class="section-head tick"><h2 class="section-title">Research</h2><span class="label">Cambridge IPQ &middot; Vibgyor High School</span></div>
+    <article class="case">
+      <h3>How has VAR changed the accuracy and fairness of decisions in professional football?</h3>
+      <p class="ctx">A 4,400-word mixed-methods research paper (June 2024 &ndash; January 2025). I combined a literature review of four academic studies, a comparison of match statistics from the 2015 (no VAR) and 2019 (VAR) FIFA Women&rsquo;s World Cups (52 matches each), and my own online fan survey (roughly 70 responses per question).</p>
+      <div class="cs-grid">
+        <div class="cs-box">
+          <h4>Findings</h4>
+          <ul>
+            <li>VAR improves decision accuracy, but adds more than two minutes of playing time; goals, fouls and corners barely changed.</li>
+            <li>Fans broadly agree VAR improves fairness, yet most rate it highly disruptive to game flow (8&ndash;10 out of 10).</li>
+            <li>Recommendations: better in-stadium communication, time limits on reviews and consistent application across leagues.</li>
+            <li>Reflection: I started out biased against VAR as a fan and revised my view after the evidence.</li>
+          </ul>
+        </div>
+        <div class="cs-box">
+          <h4>Read it</h4>
+          <a class="btn-link" href="ipq/VAR-in-Football-IPQ-Report.pdf">Full report (PDF) &rarr;</a>
+        </div>
+      </div>
+    </article>
+    <p class="note">The Accelerator case studies are my own write-ups of my own analysis. The datasets and templates belong to the program and are not included here. The survey results in the IPQ report are aggregated and anonymous.</p>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap contact-inner">
+    <p class="contact-statement">Questions about any of this work?</p>
+    <div class="contact-row">
+      <a class="btn-mail" href="mailto:ronitkhanna0208@gmail.com">ronitkhanna0208@gmail.com &rarr;</a>
+      <div class="placeholder-links">
+        <a href="https://linkedin.com/in/ronitkhanna07">LinkedIn</a>
+        <a href="https://github.com/ronit07">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row mono">
+    <span>RONIT KHANNA / SEATTLE, WA</span>
+    <span>UPDATED NOV 2026</span>
+  </div>
+</footer>
+
+<script>document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("in")});</script>
+</body>
+</html>
