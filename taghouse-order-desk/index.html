@@ -80,12 +80,12 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
   <div class="stats" id="stats"></div>
 </header>
 <section class="top">
-  <div class="inbox" aria-label="WhatsApp orders">
-    <p class="label">WhatsApp orders</p>
+  <div class="inbox" aria-label="WhatsApp group orders">
+    <p class="label">Taghouse Orders · WhatsApp group</p>
     <div id="msgs"></div>
     <div class="paste">
-      <label class="label" for="pin" style="display:block;margin-bottom:6px">Paste a new WhatsApp message</label>
-      <textarea id="pin" placeholder="e.g. Need 3000 hang tags, 2x3 inch, matte, by 20 Dec – Sana, Fern Studio"></textarea>
+      <label class="label" for="pin" style="display:block;margin-bottom:6px">Paste a message from the group</label>
+      <textarea id="pin" placeholder="e.g. Fern Studio – 3000 hang tags, sample FS-04, 300 gsm matte, by 20 Dec. Export: Neha"></textarea>
       <div class="row"><button class="btn go" id="parse">Turn into job card</button></div>
       <p class="err" id="err" role="status"></p>
     </div>
@@ -100,30 +100,35 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 <script>
 {
 const STAGES=["Design check","Printing","Finishing","Packing","Dispatched"];
-const FIELDS=[["customer","Customer"],["product","Product"],["quantity","Quantity"],["size","Size"],["material","Material"],["finish","Finish"],["print","Print"],["deadline","Needed by"]];
+const FIELDS=[["customer","Customer"],["product","Product"],["sample","Product sample"],["quantity","Quantity"],["material","Material"],["deadline","Needed by"],["projected","Projected time"],["owner","Export person"]];
+const LEAD={"hang tag":7,"woven label":10,"barcode sticker":3,"kraft tag":6,"label":8,"tag":7,"sticker":4};
+const OWNERS={"Neha":"neha@taghouse.example","Imran":"imran@taghouse.example","Kavita":"kavita@taghouse.example"};
+function leadDays(p){p=(p||"").toLowerCase();for(const k of Object.keys(LEAD))if(p.includes(k))return LEAD[k];return 7;}
+function project(o){const d=leadDays(o.product);const t=today();t.setDate(t.getDate()+d);o.projected=d+" days (ready "+t.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+")";o.readyISO=t.toISOString().slice(0,10);return o;}
 const SEED=[
-{id:"m1",from:"Priya · Kora Apparel",email:"priya@koraapparel.example",time:"9:42 am",
- text:"Hi sir, need 5000 hang tags for our Diwali collection. 2 x 3.5 inch, 350 gsm art card, matte lamination, both side print. Same design as last time. Need by 18 Dec.",
- parsed:{customer:"Kora Apparel (Priya)",product:"Hang tags",quantity:"5,000",size:"2 × 3.5 in",material:"350 gsm art card",finish:"Matte lamination",print:"Both sides, repeat of last design",deadline:"2026-12-18",missing:[]}},
-{id:"m2",from:"Arjun · Neel Denim",email:"arjun@neeldenim.example",time:"10:15 am",
- text:"Bhaiya 2000 woven labels chahiye, logo wala, black background white text. Kab tak ho jayega?",
- parsed:{customer:"Neel Denim (Arjun)",product:"Woven labels",quantity:"2,000",size:"",material:"Woven",finish:"",print:"Logo, white on black",deadline:"",missing:["size","deadline","finish"]}},
-{id:"m3",from:"Rahul · Urban Threads",email:"rahul@urbanthreads.example",time:"11:03 am",
- text:"Start 10,000 barcode stickers 50x25mm, chromo paper, roll form. Urgent, need by Friday 11 Dec.",
- parsed:{customer:"Urban Threads (Rahul)",product:"Barcode stickers",quantity:"10,000",size:"50 × 25 mm",material:"Chromo paper, roll",finish:"None",print:"Barcode, single side",deadline:"2026-12-11",missing:[]}},
-{id:"m4",from:"Meera · Saanjh Handloom",email:"meera@saanjh.example",time:"12:20 pm",
- text:"Can you do 1500 kraft tags with jute string, 2x3 inch, single side brown ink? Deliver 22 Dec to our Andheri office.",
- parsed:{customer:"Saanjh Handloom (Meera)",product:"Kraft tags with jute string",quantity:"1,500",size:"2 × 3 in",material:"Kraft paper",finish:"Jute string",print:"Single side, brown ink",deadline:"2026-12-22",missing:[]}}
+{id:"m1",from:"Sanjay (Sales)",time:"9:42 am",
+ text:"Kora Apparel – 5000 hang tags, sample same as KA-212, 350 gsm art card with matte lam. Need by 18 Dec. Export: Neha",
+ parsed:{customer:"Kora Apparel",product:"Hang tags",sample:"Same as KA-212",quantity:"5,000",material:"350 gsm art card, matte lamination",deadline:"2026-12-18",owner:"Neha",missing:[]}},
+{id:"m2",from:"Sanjay (Sales)",time:"10:15 am",
+ text:"Neel Denim ka order: 2000 woven labels chahiye, logo wala, black background white text. Kab tak ho jayega?",
+ parsed:{customer:"Neel Denim",product:"Woven labels",sample:"",quantity:"2,000",material:"Woven, white on black",deadline:"",owner:"",missing:["sample","deadline","owner"]}},
+{id:"m3",from:"Priya (Accounts)",time:"11:03 am",
+ text:"Urban Threads confirmed 10,000 barcode stickers 50x25mm on chromo paper, roll form. Sample photo sent above. Urgent – Friday 4 Dec. Imran will handle.",
+ parsed:{customer:"Urban Threads",product:"Barcode stickers, 50 × 25 mm",sample:"Photo in group (11:01 am)",quantity:"10,000",material:"Chromo paper, roll",deadline:"2026-12-04",owner:"Imran",missing:[]}},
+{id:"m4",from:"Sanjay (Sales)",time:"12:20 pm",
+ text:"Saanjh Handloom – 1500 kraft tags with jute string, 2x3 inch, brown ink one side. Sample approved last week (SH-08). Deliver 22 Dec Andheri. Kavita pls take this.",
+ parsed:{customer:"Saanjh Handloom",product:"Kraft tags with jute string",sample:"SH-08 (approved)",quantity:"1,500",material:"Kraft paper, brown ink",deadline:"2026-12-22",owner:"Kavita",missing:[]}}
 ];
-const KEY="taghouse-orderdesk-v1";
+
+const KEY="taghouse-orderdesk-v2";
 let S=load(), sel=null, sample=null, busy=false;
-function fresh(){return{msgs:SEED.map(m=>({...m})),jobs:[],next:1041};}
+function fresh(){return{msgs:SEED.map(m=>({...m,parsed:m.parsed?project({...m.parsed}):null})),jobs:[],next:1041};}
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.msgs)return v;}catch(e){}return fresh();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDate=d=>{if(!d)return"";const x=new Date(d+"T00:00");return isNaN(x)?d:x.toLocaleDateString("en-IN",{day:"numeric",month:"short"});};
-const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
+function today(){const t=new Date();t.setHours(0,0,0,0);return t;}
 const daysLeft=d=>{const x=new Date(d+"T00:00");return isNaN(x)?null:Math.round((x-today())/864e5);};
 
 function drawStats(){
@@ -136,51 +141,52 @@ function drawMsgs(){
   $("msgs").innerHTML=S.msgs.map(m=>`<button class="msg${sel===m.id?" on":""}" data-m="${m.id}"><div class="who">${esc(m.from)}</div>${esc(m.text)}<div class="t">${m.job?`<span class="done">✓ ${esc(m.job)} · </span>`:""}${esc(m.time)}</div></button>`).join("");
 }
 function card(m){
-  if(!m){$("jc").innerHTML=`<div class="empty">Pick a WhatsApp message to turn it into a job card.</div>`;return;}
+  if(!m){$("jc").innerHTML=`<div class="empty">Pick a message from the group to turn it into a job card.</div>`;return;}
   const p=m.parsed;
   if(!p){$("jc").innerHTML=`<div class="empty">${busy?"Reading the message…":"Not read yet."}</div>`;return;}
   const job=S.jobs.find(j=>j.msg===m.id);
   const miss=p.missing||[];
-  const ask=`Hi ${esc((m.from.split("·")[0]||"").trim())}, thanks for the order! Before we print, can you confirm the ${miss.map(k=>(FIELDS.find(f=>f[0]===k)||[k,k])[1].toLowerCase()).join(", ")}?`;
+  const ask=`@${esc(m.from.split(" (")[0])} before this goes to production, please confirm the ${miss.map(k=>(FIELDS.find(f=>f[0]===k)||[k,k])[1].toLowerCase()).join(", ")} for ${esc(p.customer||"this order")}.`;
+  const risk=p.deadline&&p.readyISO&&p.readyISO>p.deadline;
   $("jc").innerHTML=`<div class="jc"><div class="jc-h"><h2>${esc(p.product||"Order")}</h2><span class="no">${job?esc(job.no):"JC-"+S.next+" (draft)"}</span></div>
   <dl>${FIELDS.map(([k,l])=>{const v=k==="deadline"?fmtDate(p[k]):p[k];return `<div><dt>${l}</dt><dd class="${!v||miss.includes(k)?"miss":""}">${v?esc(v):"Missing"}</dd></div>`;}).join("")}</dl>
-  ${miss.length&&!job?`<div class="warn"><b>${miss.length} detail${miss.length>1?"s":""} missing.</b> Reply to send on WhatsApp:<pre id="ask">${ask}</pre></div>`:""}
-  <div class="foot">${job?`<span>Approved · now in <b>${STAGES[job.stage]}</b></span>`:`<button class="btn go" id="approve" ${miss.length?"disabled title='Fill the missing details first'":""}>Approve job card</button>${miss.length?`<button class="btn" id="copy">Copy reply</button><button class="btn" id="fill">Customer replied</button>`:""}`}
+  ${risk&&!job?`<div class="warn"><b>Deadline at risk.</b> Projected ready date is after the needed-by date. Check with the export person before approving.</div>`:""}${miss.length&&!job?`<div class="warn"><b>${miss.length} detail${miss.length>1?"s":""} missing.</b> Reply to post in the group:<pre id="ask">${ask}</pre></div>`:""}
+  <div class="foot">${job?`<span>Approved · <b>${esc(job.owner)}</b> owns it · now in <b>${STAGES[job.stage]}</b></span>`:`<button class="btn go" id="approve" ${miss.length?"disabled title='Fill the missing details first'":""}>Approve and start production</button>${miss.length?`<button class="btn" id="copy">Copy reply</button><button class="btn" id="fill">Group replied</button>`:""}`}
   <span class="src">${m.live?"Read by Claude":"Saved example"}</span></div></div>`;
 }
 function drawBoard(){
   $("board").innerHTML=STAGES.map((st,i)=>{const js=S.jobs.filter(j=>j.stage===i);
     return `<div class="col"><h3>${st}<span>${js.length}</span></h3>${js.map(j=>{const d=daysLeft(j.deadline);const late=i<4&&d!==null&&d<0;const soon=i<4&&d!==null&&d>=0&&d<=3;
-      return `<div class="tile"><b>${esc(j.no)} · ${esc(j.product)}</b><div class="meta">${esc(j.customer)} · ${esc(j.quantity)}</div><div class="meta ${late||soon?"late":""}">${late?"Late · ":soon?"Due soon · ":"Due "}${fmtDate(j.deadline)}</div>${i<4?`<button data-adv="${j.no}">Move to ${STAGES[i+1]} →</button>`:""}</div>`;}).join("")}</div>`;}).join("");
+      return `<div class="tile"><b>${esc(j.no)} · ${esc(j.product)}</b><div class="meta">${esc(j.customer)} · ${esc(j.quantity)} · ${esc(j.owner)}</div><div class="meta ${late||soon?"late":""}">${late?"Late · ":soon?"Due soon · ":"Due "}${fmtDate(j.deadline)}</div>${i<4?`<button data-adv="${j.no}">Move to ${STAGES[i+1]} →</button>`:""}</div>`;}).join("")}</div>`;}).join("");
 }
 function draw(){drawStats();drawMsgs();card(S.msgs.find(m=>m.id===sel));drawBoard();}
 
 function mail(job){
-  const m=S.msgs.find(x=>x.id===job.msg);const name=(m.from.split("·")[0]||"").trim();
-  const subj=`Your order ${job.no} is now in ${STAGES[job.stage].toLowerCase()}`;
-  const lines={1:"Your design is approved and your order has gone to print.",2:"Printing is done. We're now finishing your order (cutting, lamination and stringing).",3:"Your order is finished and being packed.",4:"Your order has been dispatched today."};
-  const body=`Hi ${name},\n\n${lines[job.stage]}\n\nOrder: ${job.no}, ${job.quantity} ${job.product.toLowerCase()}\nNeeded by: ${fmtDate(job.deadline)}\n\nThank you,\nTaghouse International`;
+  const to=OWNERS[job.owner]||"orders@taghouse.example";
+  const subj=`${job.no} (${job.customer}) is now in ${STAGES[job.stage].toLowerCase()}`;
+  const body=`Hi ${job.owner},\n\n${job.no} for ${job.customer} moved to ${STAGES[job.stage]}.\n\nProduct: ${job.product}\nQuantity: ${job.quantity}\nSample: ${job.sample}\nNeeded by: ${fmtDate(job.deadline)}\nProjected: ${job.projected}\n\nOrder Desk`;
   $("mail").className="mail show";
-  $("mail").innerHTML=`<p class="label">Customer update, written automatically</p><b>${esc(subj)}</b><pre>${esc(body)}</pre><a href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Send email to ${esc(m.email)}</a>`;
+  $("mail").innerHTML=`<p class="label">Update to the export person, written automatically</p><b>${esc(subj)}</b><pre>${esc(body)}</pre><a href="mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Send email to ${esc(to)}</a>`;
 }
 
-const PROMPT=(t)=>`You read WhatsApp order messages for Taghouse International, a printing firm in Mumbai that makes garment tags, woven labels and stickers. Messages may mix English and Hindi.
+const PROMPT=(t)=>`You read order messages posted in the internal WhatsApp group of Taghouse International, a printing firm in Mumbai that makes garment tags, woven labels and stickers. Messages may mix English and Hindi.
 Today is ${new Date().toISOString().slice(0,10)}.
-Extract the order. Use "" for anything not stated; never guess. List in "missing" every key among size, finish, deadline, quantity, product that is "".
-Return ONLY JSON: {"customer":string,"product":string,"quantity":string,"size":string,"material":string,"finish":string,"print":string,"deadline":"YYYY-MM-DD or empty","missing":[string]}
+Extract the order. Use "" for anything not stated; never guess. "sample" is the product sample reference (a code, "same as last order", or a photo mention). "owner" is the export person named to handle the order (first name only).
+List in "missing" every key among product, sample, quantity, material, deadline, owner that is "".
+Return ONLY JSON: {"customer":string,"product":string,"sample":string,"quantity":string,"material":string,"deadline":"YYYY-MM-DD or empty","owner":string,"missing":[string]}
 Message: """${t}"""`;
 
 async function parseNew(){
   const t=$("pin").value.trim();if(!t||busy)return;$("err").textContent="";
   if(!sample){$("err").textContent="Reading new messages needs Claude, which isn't available in this view. The saved orders still work.";return;}
   busy=true;$("parse").disabled=true;
-  const m={id:"u"+Date.now(),from:"New customer",email:"customer@example.com",time:new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}),text:t,parsed:null,live:true};
+  const m={id:"u"+Date.now(),from:"You",time:new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}),text:t,parsed:null,live:true};
   S.msgs.push(m);sel=m.id;draw();
   try{
     const r=await sample.json(PROMPT(t),{modelTier:"quick"});
     if(!r||typeof r!=="object")throw{message:"The reply came back in an unexpected shape. Try again."};
-    const p={};FIELDS.forEach(([k])=>p[k]=typeof r[k]==="string"?r[k]:"");p.missing=Array.isArray(r.missing)?r.missing.filter(k=>FIELDS.some(f=>f[0]===k)):[];
-    if(p.customer)m.from=p.customer;m.parsed=p;$("pin").value="";
+    const p={};FIELDS.forEach(([k])=>p[k]=typeof r[k]==="string"?r[k]:"");p.missing=Array.isArray(r.missing)?r.missing.filter(k=>FIELDS.some(f=>f[0]===k)):[];project(p);
+    m.parsed=p;$("pin").value="";
   }catch(e){
     S.msgs=S.msgs.filter(x=>x.id!==m.id);sel=null;
     $("err").textContent=e&&e.code==="not_granted"?"Claude access was declined, so new messages can't be read.":e&&e.code==="rate_limited"?"Too many requests. Wait a minute.":(e&&e.message)||"Something went wrong. Try again.";
@@ -192,7 +198,7 @@ document.addEventListener("click",e=>{
   const m=S.msgs.find(x=>x.id===sel);
   if(e.target.id==="approve"&&m&&m.parsed&&!m.job){const no="JC-"+S.next++;m.job=no;S.jobs.push({no,msg:m.id,stage:0,...m.parsed});save();draw();return;}
   if(e.target.id==="copy"){const t=$("ask").textContent;try{navigator.clipboard.writeText(t);e.target.textContent="Copied";}catch(_){}return;}
-  if(e.target.id==="fill"&&m){const p=m.parsed;if(p.missing.includes("size"))p.size="1 × 2.5 in";if(p.missing.includes("finish"))p.finish="Heat-cut edges";if(p.missing.includes("deadline")){const d=today();d.setDate(d.getDate()+12);p.deadline=d.toISOString().slice(0,10);}p.missing=[];save();draw();return;}
+  if(e.target.id==="fill"&&m){const p=m.parsed;if(p.missing.includes("sample"))p.sample="ND-31 (last order)";if(p.missing.includes("owner"))p.owner="Imran";if(p.missing.includes("deadline")){const d=today();d.setDate(d.getDate()+14);p.deadline=d.toISOString().slice(0,10);}p.missing=[];project(p);save();draw();return;}
   const adv=e.target.closest("[data-adv]");if(adv){const j=S.jobs.find(x=>x.no===adv.dataset.adv);if(j&&j.stage<4){j.stage++;save();draw();mail(j);}}
 });
 $("parse").addEventListener("click",parseNew);

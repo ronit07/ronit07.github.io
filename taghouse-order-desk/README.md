@@ -3,13 +3,13 @@
 Live: https://ronit07.github.io/taghouse-order-desk/
 
 A prototype I built with Claude for Taghouse International, my father's printing and design firm in Mumbai.
-Orders there come in on WhatsApp and email and get copied by hand onto paper job cards. This prototype shows
+Orders there get posted in the company's WhatsApp group and copied by hand onto paper job cards. This prototype shows
 what an automated version could look like:
 
-1. **Order intake**: a WhatsApp message (English or Hinglish) becomes a digital job card. Missing details such as size or deadline are flagged, with a reply ready to send.
-2. **Approval**: one click approves the job card instead of a paper sign-off.
+1. **Order intake**: an order posted in the WhatsApp group (English or Hinglish) becomes a digital job card with the product, product sample, quantity, material, needed-by date, projected time and the export person who owns the order. Missing details are flagged, with a reply ready to post in the group.
+2. **Approval starts production**: one click approves the job card instead of a paper sign-off, and flags it if the projected ready date misses the deadline.
 3. **Production board**: Design check, Printing, Finishing, Packing, Dispatched, with late jobs flagged.
-4. **Customer updates**: each stage change writes the customer email, ready to send.
+4. **Updates**: each stage change writes an email to the export person, ready to send.
 
 ## Honest status
 - The orders here are made-up samples, not real customer data.
