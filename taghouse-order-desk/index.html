@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taghouse Order Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a busy print shop's order desk, calm and fast
+   IDEA: a WhatsApp message becomes a job card, the job card moves across the floor
+   PICTURE: chat bubble on the left, the job card it turned into on the right, a production board below
+   COLOUR and TYPE: white, near-black, WhatsApp green for chat only, one amber for anything missing; Archivo
+   LAYOUT: inbox | job card on top, production board full width beneath; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1011);--panel:light-dark(#f6f6f4,#17181a);--ink:light-dark(#141414,#eeeeee);--muted:light-dark(#6a6a6a,#9c9ca2);--line:light-dark(#e2e2de,#2a2b2e);--wa:light-dark(#d9fdd3,#144d37);--wabg:light-dark(#efeae2,#0b141a);--go:#1f8f4e;--amber:light-dark(#9a5b00,#ffb547);--ambersoft:light-dark(#fff3dc,#3a2a0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:22px;font-stretch:115%;font-weight:800;letter-spacing:-.01em}
+.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:99px;margin-left:8px;white-space:nowrap}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stat b{display:block;font-size:22px;font-stretch:112%;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-bottom:1px solid var(--line)}
+.inbox{background:var(--wabg);padding:16px;max-height:520px;overflow:auto;border-right:1px solid var(--line)}
+.label{font-size:12px;color:var(--muted);font-weight:600;margin:0 0 10px}
+.inbox .label{color:light-dark(#54656f,#8696a0)}
+.msg{background:var(--bg);border-radius:10px 10px 10px 2px;padding:9px 12px 6px;margin:0 0 12px;max-width:94%;box-shadow:0 1px 1px rgba(0,0,0,.08);cursor:pointer;border:2px solid transparent;text-align:left;font:inherit;color:inherit;display:block;width:fit-content}
+.msg:hover{border-color:light-dark(#b7d7c4,#2c6a4c)}
+.msg.on{border-color:var(--go)}
+.msg .who{font-size:13px;font-weight:700;color:var(--go)}
+.msg .t{font-size:11px;color:var(--muted);text-align:right}
+.msg .done{font-size:11px;font-weight:700;color:var(--go)}
+.paste{margin-top:6px;background:var(--bg);border-radius:12px;padding:10px}
+textarea{width:100%;min-height:76px;resize:vertical;font:15px/1.4 Archivo,system-ui,sans-serif;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
+.btn{font:inherit;font-weight:700;cursor:pointer;border-radius:10px;padding:0 16px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn.go{background:var(--go);border-color:var(--go);color:#fff}
+.btn:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.card{padding:18px max(2.4vw,16px)}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+.jc{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.jc-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px dashed var(--line)}
+.jc-h h2{margin:0;font-size:20px;font-stretch:112%;font-weight:800}
+.jc-h .no{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+dl div{padding:9px 16px;border-bottom:1px solid var(--line)}
+dl div:nth-child(odd){border-right:1px solid var(--line)}
+dt{font-size:12px;color:var(--muted)}
+dd{margin:0;font-weight:600}
+dd.miss{color:var(--amber)}
+.warn{background:var(--ambersoft);color:var(--amber);padding:10px 16px;font-size:14px}
+.warn pre{white-space:pre-wrap;font:inherit;margin:6px 0 0;color:var(--ink);background:var(--bg);border-radius:8px;padding:8px 10px}
+.foot{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.src{font-size:12px;color:var(--muted);margin-left:auto}
+.board-wrap{padding:18px max(3vw,16px) 28px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--panel);border-radius:12px;padding:10px;min-height:150px}
+.col h3{margin:0 0 8px;font-size:13px;font-weight:700;display:flex;justify-content:space-between}
+.col h3 span{color:var(--muted);font-variant-numeric:tabular-nums}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px;font-size:13px}
+.tile b{display:block;font-size:14px}
+.tile .meta{color:var(--muted);font-variant-numeric:tabular-nums}
+.tile .late{color:var(--amber);font-weight:700}
+.tile button{margin-top:6px;font:inherit;font-size:13px;font-weight:700;min-height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;width:100%}
+.mail{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:none}
+.mail.show{display:block}
+.mail pre{white-space:pre-wrap;font:14px/1.45 Archivo,system-ui,sans-serif;margin:6px 0 10px}
+.mail a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--go);color:#fff;font-weight:700;text-decoration:none}
+.err{color:var(--amber);font-size:13px;min-height:18px;margin:6px 0 0}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.inbox{border-right:0;border-bottom:1px solid var(--line);max-height:none}dl{grid-template-columns:minmax(0,1fr)}dl div:nth-child(odd){border-right:0}}
+@media (prefers-reduced-motion:no-preference){.tile,.jc{animation:in .2s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Taghouse Order Desk<span class="pill">Prototype · sample orders</span></h1></div>
+  <div class="stats" id="stats"></div>
+</header>
+<section class="top">
+  <div class="inbox" aria-label="WhatsApp orders">
+    <p class="label">WhatsApp orders</p>
+    <div id="msgs"></div>
+    <div class="paste">
+      <label class="label" for="pin" style="display:block;margin-bottom:6px">Paste a new WhatsApp message</label>
+      <textarea id="pin" placeholder="e.g. Need 3000 hang tags, 2x3 inch, matte, by 20 Dec – Sana, Fern Studio"></textarea>
+      <div class="row"><button class="btn go" id="parse">Turn into job card</button></div>
+      <p class="err" id="err" role="status"></p>
+    </div>
+  </div>
+  <div class="card" aria-live="polite"><p class="label">Job card</p><div id="jc"></div></div>
+</section>
+<section class="board-wrap" aria-label="Production">
+  <p class="label">Production</p>
+  <div class="board" id="board"></div>
+  <div class="mail" id="mail" aria-live="polite"></div>
+</section>
+<script>
+{
+const STAGES=["Design check","Printing","Finishing","Packing","Dispatched"];
+const FIELDS=[["customer","Customer"],["product","Product"],["quantity","Quantity"],["size","Size"],["material","Material"],["finish","Finish"],["print","Print"],["deadline","Needed by"]];
+const SEED=[
+{id:"m1",from:"Priya · Kora Apparel",email:"priya@koraapparel.example",time:"9:42 am",
+ text:"Hi sir, need 5000 hang tags for our Diwali collection. 2 x 3.5 inch, 350 gsm art card, matte lamination, both side print. Same design as last time. Need by 18 Dec.",
+ parsed:{customer:"Kora Apparel (Priya)",product:"Hang tags",quantity:"5,000",size:"2 × 3.5 in",material:"350 gsm art card",finish:"Matte lamination",print:"Both sides, repeat of last design",deadline:"2026-12-18",missing:[]}},
+{id:"m2",from:"Arjun · Neel Denim",email:"arjun@neeldenim.example",time:"10:15 am",
+ text:"Bhaiya 2000 woven labels chahiye, logo wala, black background white text. Kab tak ho jayega?",
+ parsed:{customer:"Neel Denim (Arjun)",product:"Woven labels",quantity:"2,000",size:"",material:"Woven",finish:"",print:"Logo, white on black",deadline:"",missing:["size","deadline","finish"]}},
+{id:"m3",from:"Rahul · Urban Threads",email:"rahul@urbanthreads.example",time:"11:03 am",
+ text:"Start 10,000 barcode stickers 50x25mm, chromo paper, roll form. Urgent, need by Friday 11 Dec.",
+ parsed:{customer:"Urban Threads (Rahul)",product:"Barcode stickers",quantity:"10,000",size:"50 × 25 mm",material:"Chromo paper, roll",finish:"None",print:"Barcode, single side",deadline:"2026-12-11",missing:[]}},
+{id:"m4",from:"Meera · Saanjh Handloom",email:"meera@saanjh.example",time:"12:20 pm",
+ text:"Can you do 1500 kraft tags with jute string, 2x3 inch, single side brown ink? Deliver 22 Dec to our Andheri office.",
+ parsed:{customer:"Saanjh Handloom (Meera)",product:"Kraft tags with jute string",quantity:"1,500",size:"2 × 3 in",material:"Kraft paper",finish:"Jute string",print:"Single side, brown ink",deadline:"2026-12-22",missing:[]}}
+];
+const KEY="taghouse-orderdesk-v1";
+let S=load(), sel=null, sample=null, busy=false;
+function fresh(){return{msgs:SEED.map(m=>({...m})),jobs:[],next:1041};}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.msgs)return v;}catch(e){}return fresh();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDate=d=>{if(!d)return"";const x=new Date(d+"T00:00");return isNaN(x)?d:x.toLocaleDateString("en-IN",{day:"numeric",month:"short"});};
+const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
+const daysLeft=d=>{const x=new Date(d+"T00:00");return isNaN(x)?null:Math.round((x-today())/864e5);};
+
+function drawStats(){
+  const live=S.jobs.filter(j=>j.stage<4);
+  const dueSoon=live.filter(j=>{const d=daysLeft(j.deadline);return d!==null&&d<=10;}).length;
+  const waiting=S.msgs.filter(m=>!m.job).length;
+  $("stats").innerHTML=[[waiting,"new messages"],[live.length,"in production"],[dueSoon,"due in 10 days"],[S.jobs.length,"paper cards saved"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+}
+function drawMsgs(){
+  $("msgs").innerHTML=S.msgs.map(m=>`<button class="msg${sel===m.id?" on":""}" data-m="${m.id}"><div class="who">${esc(m.from)}</div>${esc(m.text)}<div class="t">${m.job?`<span class="done">✓ ${esc(m.job)} · </span>`:""}${esc(m.time)}</div></button>`).join("");
+}
+function card(m){
+  if(!m){$("jc").innerHTML=`<div class="empty">Pick a WhatsApp message to turn it into a job card.</div>`;return;}
+  const p=m.parsed;
+  if(!p){$("jc").innerHTML=`<div class="empty">${busy?"Reading the message…":"Not read yet."}</div>`;return;}
+  const job=S.jobs.find(j=>j.msg===m.id);
+  const miss=p.missing||[];
+  const ask=`Hi ${esc((m.from.split("·")[0]||"").trim())}, thanks for the order! Before we print, can you confirm the ${miss.map(k=>(FIELDS.find(f=>f[0]===k)||[k,k])[1].toLowerCase()).join(", ")}?`;
+  $("jc").innerHTML=`<div class="jc"><div class="jc-h"><h2>${esc(p.product||"Order")}</h2><span class="no">${job?esc(job.no):"JC-"+S.next+" (draft)"}</span></div>
+  <dl>${FIELDS.map(([k,l])=>{const v=k==="deadline"?fmtDate(p[k]):p[k];return `<div><dt>${l}</dt><dd class="${!v||miss.includes(k)?"miss":""}">${v?esc(v):"Missing"}</dd></div>`;}).join("")}</dl>
+  ${miss.length&&!job?`<div class="warn"><b>${miss.length} detail${miss.length>1?"s":""} missing.</b> Reply to send on WhatsApp:<pre id="ask">${ask}</pre></div>`:""}
+  <div class="foot">${job?`<span>Approved · now in <b>${STAGES[job.stage]}</b></span>`:`<button class="btn go" id="approve" ${miss.length?"disabled title='Fill the missing details first'":""}>Approve job card</button>${miss.length?`<button class="btn" id="copy">Copy reply</button><button class="btn" id="fill">Customer replied</button>`:""}`}
+  <span class="src">${m.live?"Read by Claude":"Saved example"}</span></div></div>`;
+}
+function drawBoard(){
+  $("board").innerHTML=STAGES.map((st,i)=>{const js=S.jobs.filter(j=>j.stage===i);
+    return `<div class="col"><h3>${st}<span>${js.length}</span></h3>${js.map(j=>{const d=daysLeft(j.deadline);const late=i<4&&d!==null&&d<0;const soon=i<4&&d!==null&&d>=0&&d<=3;
+      return `<div class="tile"><b>${esc(j.no)} · ${esc(j.product)}</b><div class="meta">${esc(j.customer)} · ${esc(j.quantity)}</div><div class="meta ${late||soon?"late":""}">${late?"Late · ":soon?"Due soon · ":"Due "}${fmtDate(j.deadline)}</div>${i<4?`<button data-adv="${j.no}">Move to ${STAGES[i+1]} →</button>`:""}</div>`;}).join("")}</div>`;}).join("");
+}
+function draw(){drawStats();drawMsgs();card(S.msgs.find(m=>m.id===sel));drawBoard();}
+
+function mail(job){
+  const m=S.msgs.find(x=>x.id===job.msg);const name=(m.from.split("·")[0]||"").trim();
+  const subj=`Your order ${job.no} is now in ${STAGES[job.stage].toLowerCase()}`;
+  const lines={1:"Your design is approved and your order has gone to print.",2:"Printing is done. We're now finishing your order (cutting, lamination and stringing).",3:"Your order is finished and being packed.",4:"Your order has been dispatched today."};
+  const body=`Hi ${name},\n\n${lines[job.stage]}\n\nOrder: ${job.no}, ${job.quantity} ${job.product.toLowerCase()}\nNeeded by: ${fmtDate(job.deadline)}\n\nThank you,\nTaghouse International`;
+  $("mail").className="mail show";
+  $("mail").innerHTML=`<p class="label">Customer update, written automatically</p><b>${esc(subj)}</b><pre>${esc(body)}</pre><a href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Send email to ${esc(m.email)}</a>`;
+}
+
+const PROMPT=(t)=>`You read WhatsApp order messages for Taghouse International, a printing firm in Mumbai that makes garment tags, woven labels and stickers. Messages may mix English and Hindi.
+Today is ${new Date().toISOString().slice(0,10)}.
+Extract the order. Use "" for anything not stated; never guess. List in "missing" every key among size, finish, deadline, quantity, product that is "".
+Return ONLY JSON: {"customer":string,"product":string,"quantity":string,"size":string,"material":string,"finish":string,"print":string,"deadline":"YYYY-MM-DD or empty","missing":[string]}
+Message: """${t}"""`;
+
+async function parseNew(){
+  const t=$("pin").value.trim();if(!t||busy)return;$("err").textContent="";
+  if(!sample){$("err").textContent="Reading new messages needs Claude, which isn't available in this view. The saved orders still work.";return;}
+  busy=true;$("parse").disabled=true;
+  const m={id:"u"+Date.now(),from:"New customer",email:"customer@example.com",time:new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}),text:t,parsed:null,live:true};
+  S.msgs.push(m);sel=m.id;draw();
+  try{
+    const r=await sample.json(PROMPT(t),{modelTier:"quick"});
+    if(!r||typeof r!=="object")throw{message:"The reply came back in an unexpected shape. Try again."};
+    const p={};FIELDS.forEach(([k])=>p[k]=typeof r[k]==="string"?r[k]:"");p.missing=Array.isArray(r.missing)?r.missing.filter(k=>FIELDS.some(f=>f[0]===k)):[];
+    if(p.customer)m.from=p.customer;m.parsed=p;$("pin").value="";
+  }catch(e){
+    S.msgs=S.msgs.filter(x=>x.id!==m.id);sel=null;
+    $("err").textContent=e&&e.code==="not_granted"?"Claude access was declined, so new messages can't be read.":e&&e.code==="rate_limited"?"Too many requests. Wait a minute.":(e&&e.message)||"Something went wrong. Try again.";
+  }finally{busy=false;$("parse").disabled=false;save();draw();}
+}
+
+document.addEventListener("click",e=>{
+  const mb=e.target.closest("[data-m]");if(mb){sel=mb.dataset.m;draw();return;}
+  const m=S.msgs.find(x=>x.id===sel);
+  if(e.target.id==="approve"&&m&&m.parsed&&!m.job){const no="JC-"+S.next++;m.job=no;S.jobs.push({no,msg:m.id,stage:0,...m.parsed});save();draw();return;}
+  if(e.target.id==="copy"){const t=$("ask").textContent;try{navigator.clipboard.writeText(t);e.target.textContent="Copied";}catch(_){}return;}
+  if(e.target.id==="fill"&&m){const p=m.parsed;if(p.missing.includes("size"))p.size="1 × 2.5 in";if(p.missing.includes("finish"))p.finish="Heat-cut edges";if(p.missing.includes("deadline")){const d=today();d.setDate(d.getDate()+12);p.deadline=d.toISOString().slice(0,10);}p.missing=[];save();draw();return;}
+  const adv=e.target.closest("[data-adv]");if(adv){const j=S.jobs.find(x=>x.no===adv.dataset.adv);if(j&&j.stage<4){j.stage++;save();draw();mail(j);}}
+});
+$("parse").addEventListener("click",parseNew);
+
+sel="m1";draw();
+let tries=0;(function hook(){if(window.claude&&typeof window.claude.use==="function"){window.claude.use("sample").then(s=>{sample=s;}).catch(()=>{});}else if(++tries<25)setTimeout(hook,200);})();
+}
+</script>
+</body>
+</html>

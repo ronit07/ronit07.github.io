@@ -6,6 +6,7 @@
 ## What's in this repo
 
 - `index.html` — my personal site
+- `taghouse-order-desk/` — a prototype that turns WhatsApp orders into job cards and tracks production, built for my father's printing firm (live: https://ronit07.github.io/taghouse-order-desk/)
 - `portfolio/` — write-ups of my data analytics work from the Global Career Accelerator (Recording Academy web traffic, H&M and Warby Parker A/B tests, Terracotta survey, DoorDash orders) and my Cambridge IPQ research report on VAR in football (`portfolio/ipq/`)
 
 The course datasets and templates belong to the program, so only my own write-ups are here.
